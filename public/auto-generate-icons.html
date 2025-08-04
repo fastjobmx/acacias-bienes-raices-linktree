@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🏠 Auto-Generador de Iconos PWA - Bienes Raíces</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: white;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .logo-preview {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 15px;
+            border: 2px solid rgba(245, 158, 11, 0.3);
+        }
+        .controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+        button {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .icon-item {
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .icon-item:hover {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.4);
+            transform: translateY(-5px);
+        }
+        .icon-preview {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        .icon-info {
+            color: #f59e0b;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .icon-size {
+            color: #888;
+            font-size: 12px;
+        }
+        .progress {
+            width: 100%;
+            height: 6px;
+            background: rgba(245, 158, 11, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #f59e0b, #d97706);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .status {
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .status.success {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            color: #22c55e;
+        }
+        .status.error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #ef4444;
+        }
+        .status.info {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #3b82f6;
+        }
+        .instructions {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .download-all {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            font-size: 18px;
+            padding: 20px 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="header">🏠 Auto-Generador de Iconos PWA - Bienes Raíces</h1>
+        
+        <div class="instructions">
+            <h3>📋 Instrucciones Automáticas:</h3>
+            <ol>
+                <li>✅ El logo se carga automáticamente</li>
+                <li>🎨 Los iconos se generan automáticamente al cargar la página</li>
+                <li>📥 Haz clic en "Descargar Todos los Iconos" para obtener un ZIP</li>
+                <li>📁 Extrae el ZIP en la carpeta <code>public/icons/</code></li>
+                <li>🔄 Recarga tu aplicación para ver los iconos funcionando</li>
+            </ol>
+        </div>
+
+        <div class="logo-preview">
+            <h3>🎨 Logo Original</h3>
+            <img id="originalLogo" src="/lovable-uploads/e4bef0bd-01c6-4cae-b5af-c8066db30272.png" 
+                 alt="Logo Bienes Raíces" style="max-width: 200px; border-radius: 10px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);">
+        </div>
+
+        <div class="controls">
+            <button onclick="generateAllIcons()" id="generateBtn">🎨 Regenerar Iconos</button>
+            <button onclick="downloadAllAsZip()" id="downloadBtn" class="download-all" disabled>📥 Descargar Todos los Iconos (ZIP)</button>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="status" class="status info">🔄 Generando iconos automáticamente...</div>
+
+        <div id="iconGrid" class="icon-grid"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script>
+        const iconSizes = [
+            { size: 16, name: 'icon-16x16.png', desc: 'Favicon pequeño' },
+            { size: 32, name: 'icon-32x32.png', desc: 'Favicon estándar' },
+            { size: 72, name: 'icon-72x72.png', desc: 'Android Chrome' },
+            { size: 96, name: 'icon-96x96.png', desc: 'Android Chrome' },
+            { size: 128, name: 'icon-128x128.png', desc: 'Chrome Web Store' },
+            { size: 144, name: 'icon-144x144.png', desc: 'Microsoft Tile' },
+            { size: 152, name: 'icon-152x152.png', desc: 'iPad Touch' },
+            { size: 180, name: 'apple-touch-icon.png', desc: 'iPhone Touch' },
+            { size: 192, name: 'icon-192x192.png', desc: 'Android Chrome' },
+            { size: 384, name: 'icon-384x384.png', desc: 'Android Splash' },
+            { size: 512, name: 'icon-512x512.png', desc: 'PWA Principal' }
+        ];
+
+        let generatedIcons = [];
+        let originalLogo = null;
+
+        function updateProgress(percentage) {
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+        }
+
+        function updateStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+
+        function createPremiumIcon(size, logoImg) {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Fondo con gradiente premium
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#f59e0b');
+            gradient.addColorStop(0.3, '#d97706');
+            gradient.addColorStop(0.7, '#b45309');
+            gradient.addColorStop(1, '#92400e');
+            
+            // Crear fondo con bordes redondeados
+            const radius = size * 0.15;
+            ctx.fillStyle = gradient;
+            roundRect(ctx, 0, 0, size, size, radius);
+            ctx.fill();
+            
+            // Agregar sombra interior para profundidad
+            const shadowGradient = ctx.createRadialGradient(
+                size/2, size/2, 0,
+                size/2, size/2, size/2
+            );
+            shadowGradient.addColorStop(0, 'rgba(255,255,255,0.3)');
+            shadowGradient.addColorStop(0.7, 'rgba(255,255,255,0.1)');
+            shadowGradient.addColorStop(1, 'rgba(0,0,0,0.4)');
+            
+            ctx.fillStyle = shadowGradient;
+            roundRect(ctx, 0, 0, size, size, radius);
+            ctx.fill();
+            
+            // Dibujar el logo centrado
+            const logoSize = size * 0.65;
+            const logoX = (size - logoSize) / 2;
+            const logoY = (size - logoSize) / 2;
+            
+            // Agregar sombra al logo
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+            ctx.shadowBlur = size * 0.02;
+            ctx.shadowOffsetX = size * 0.01;
+            ctx.shadowOffsetY = size * 0.01;
+            
+            ctx.drawImage(logoImg, logoX, logoY, logoSize, logoSize);
+            
+            // Resetear sombra
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+            
+            // Agregar brillo superior para efecto premium
+            const shineGradient = ctx.createLinearGradient(0, 0, 0, size * 0.6);
+            shineGradient.addColorStop(0, 'rgba(255,255,255,0.5)');
+            shineGradient.addColorStop(0.5, 'rgba(255,255,255,0.2)');
+            shineGradient.addColorStop(1, 'rgba(255,255,255,0)');
+            
+            ctx.fillStyle = shineGradient;
+            roundRect(ctx, 0, 0, size, size * 0.6, radius);
+            ctx.fill();
+            
+            // Borde sutil para definición
+            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+            ctx.lineWidth = 1;
+            roundRect(ctx, 0.5, 0.5, size-1, size-1, radius);
+            ctx.stroke();
+            
+            return canvas;
+        }
+
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        async function generateAllIcons() {
+            if (!originalLogo) {
+                updateStatus('❌ Error: No se pudo cargar el logo original', 'error');
+                return;
+            }
+
+            updateStatus('🎨 Generando iconos premium...', 'info');
+            const iconGrid = document.getElementById('iconGrid');
+            iconGrid.innerHTML = '';
+            generatedIcons = [];
+
+            for (let i = 0; i < iconSizes.length; i++) {
+                const iconInfo = iconSizes[i];
+                const progress = ((i + 1) / iconSizes.length) * 100;
+                
+                updateProgress(progress);
+                updateStatus(`🎨 Generando ${iconInfo.name} (${iconInfo.size}x${iconInfo.size})...`, 'info');
+                
+                // Pequeña pausa para mostrar el progreso
+                await new Promise(resolve => setTimeout(resolve, 100));
+                
+                const canvas = createPremiumIcon(iconInfo.size, originalLogo);
+                
+                // Crear elemento de vista previa
+                const iconItem = document.createElement('div');
+                iconItem.className = 'icon-item';
+                
+                const previewCanvas = document.createElement('canvas');
+                previewCanvas.className = 'icon-preview';
+                previewCanvas.width = 80;
+                previewCanvas.height = 80;
+                
+                const previewCtx = previewCanvas.getContext('2d');
+                previewCtx.drawImage(canvas, 0, 0, 80, 80);
+                
+                iconItem.innerHTML = `
+                    <div class="icon-info">${iconInfo.name}</div>
+                    <div class="icon-size">${iconInfo.size}x${iconInfo.size}px - ${iconInfo.desc}</div>
+                    <button onclick="downloadSingleIcon(${i})" style="margin-top: 10px; padding: 8px 16px; font-size: 12px;">
+                        📥 Descargar
+                    </button>
+                `;
+                
+                iconItem.insertBefore(previewCanvas, iconItem.firstChild);
+                iconGrid.appendChild(iconItem);
+                
+                generatedIcons.push({ canvas, name: iconInfo.name, info: iconInfo });
+            }
+
+            updateProgress(100);
+            updateStatus('✅ ¡Todos los iconos generados exitosamente!', 'success');
+            document.getElementById('downloadBtn').disabled = false;
+        }
+
+        function downloadSingleIcon(index) {
+            const icon = generatedIcons[index];
+            const link = document.createElement('a');
+            link.download = icon.name;
+            link.href = icon.canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        async function downloadAllAsZip() {
+            if (generatedIcons.length === 0) {
+                updateStatus('❌ No hay iconos para descargar. Genera los iconos primero.', 'error');
+                return;
+            }
+
+            updateStatus('📦 Creando archivo ZIP...', 'info');
+            
+            const zip = new JSZip();
+            const iconsFolder = zip.folder("icons");
+
+            // Agregar todos los iconos al ZIP
+            for (let i = 0; i < generatedIcons.length; i++) {
+                const icon = generatedIcons[i];
+                const dataUrl = icon.canvas.toDataURL('image/png');
+                const base64Data = dataUrl.split(',')[1];
+                
+                iconsFolder.file(icon.name, base64Data, {base64: true});
+                
+                const progress = ((i + 1) / generatedIcons.length) * 100;
+                updateProgress(progress);
+            }
+
+            // Agregar archivo README con instrucciones
+            const readme = `# Iconos PWA - Bienes Raíces
+
+## 📁 Instrucciones de Instalación:
+
+1. Extrae todos los archivos de este ZIP
+2. Copia todos los archivos .png a la carpeta: public/icons/
+3. Asegúrate de que la estructura sea:
+   public/
+   └── icons/
+       ├── icon-16x16.png
+       ├── icon-32x32.png
+       ├── icon-72x72.png
+       ├── icon-96x96.png
+       ├── icon-128x128.png
+       ├── icon-144x144.png
+       ├── icon-152x152.png
+       ├── apple-touch-icon.png
+       ├── icon-192x192.png
+       ├── icon-384x384.png
+       └── icon-512x512.png
+
+4. Recarga tu aplicación
+5. ¡Los iconos PWA estarán funcionando!
+
+## 🎨 Iconos Incluidos:
+${generatedIcons.map(icon => `- ${icon.name} (${icon.info.size}x${icon.info.size}) - ${icon.info.desc}`).join('\n')}
+
+Generado automáticamente por el sistema PWA de Bienes Raíces.
+`;
+
+            zip.file("README.md", readme);
+
+            try {
+                const content = await zip.generateAsync({type:"blob"});
+                
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(content);
+                link.download = 'bienes-raices-pwa-icons.zip';
+                link.click();
+                
+                updateStatus('✅ ¡Archivo ZIP descargado exitosamente!', 'success');
+                
+                // Mostrar instrucciones finales
+                setTimeout(() => {
+                    updateStatus('📁 Extrae el ZIP en public/icons/ y recarga la aplicación', 'info');
+                }, 3000);
+                
+            } catch (error) {
+                updateStatus('❌ Error al crear el archivo ZIP: ' + error.message, 'error');
+            }
+        }
+
+        // Inicialización automática
+        window.addEventListener('load', () => {
+            const logoImg = document.getElementById('originalLogo');
+            
+            logoImg.addEventListener('load', () => {
+                originalLogo = logoImg;
+                generateAllIcons();
+            });
+            
+            logoImg.addEventListener('error', () => {
+                updateStatus('❌ Error: No se pudo cargar el logo. Verifica la ruta de la imagen.', 'error');
+            });
+            
+            if (logoImg.complete) {
+                originalLogo = logoImg;
+                generateAllIcons();
+            }
+        });
+    </script>
+</body>
+</html>
