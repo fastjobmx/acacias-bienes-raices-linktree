@@ -1,73 +1,62 @@
-# Welcome to your Lovable project
+# 🏘️ A.N Bienes Raíces - Ultra Premium Linktree
 
-## Project info
+> **Inversiones de Los Llanos** - Tu futuro premium comienza aquí
 
-**URL**: https://lovable.dev/projects/d9399e70-16ec-4a1a-81a4-c0dce6731334
+## 🌟 Descripción
 
-## How can I edit this code?
+Linktree ultra premium para A.N Bienes Raíces, especializada en propiedades de lujo en Los Llanos. Diseño moderno con animaciones avanzadas y experiencia de usuario excepcional.
 
-There are several ways of editing your application.
+## 🏘️ Propiedades Destacadas
 
-**Use Lovable**
+- **🌳 Acacias Real Luxury (La Floresta)** - Lotes de lujo en paraíso natural
+- **🌿 Bosques de Alkalí** - Naturaleza y tranquilidad infinita  
+- **🏞️ Reservas del Edén** - Tu paraíso personal te espera
+- **🌾 Sábana Real Luxury** - Amplios espacios de ensueño
+- **🏰 Versalles Exclusive** - Elegancia y distinción real
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/d9399e70-16ec-4a1a-81a4-c0dce6731334) and start prompting.
+## ✨ Características
 
-Changes made via Lovable will be committed automatically to this repo.
+- 🎨 **Diseño Ultra Premium** con efectos visuales avanzados
+- 📱 **Totalmente Responsive** optimizado para móviles
+- ⚡ **Integración WhatsApp** para contacto directo
+- 🚀 **Animaciones Fluidas** y transiciones suaves
+- 🔗 **Rutas SPA** con React Router
+- 🌐 **Optimizado para SEO** y redes sociales
 
-**Use your preferred IDE**
+## 🛠️ Tecnologías
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- **React 18** + TypeScript
+- **Vite** para build ultra rápido
+- **Tailwind CSS** para estilos
+- **React Router DOM** para navegación
+- **Radix UI** para componentes accesibles
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## 🚀 Instalación y Desarrollo
 
-Follow these steps:
+```bash
+# Clonar repositorio
+git clone https://github.com/TU_USUARIO/acacias-bienes-raices-linktree.git
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Instalar dependencias
+npm install
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Ejecutar en desarrollo
 npm run dev
+
+# Construir para producción
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+## 📞 Contacto
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- **WhatsApp Principal:** +57 313 257 4573
+- **WhatsApp Secundario:** +57 322 759 7180
+- **Sitio Web:** [acaciasbienesraices.rapidsitepro.com](https://acaciasbienesraices.rapidsitepro.com/)
 
-**Use GitHub Codespaces**
+## 📄 Licencia
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+© 2025 A.N Bienes Raíces - Inversiones de Los Llanos. Todos los derechos reservados.
 
-## What technologies are used for this project?
+---
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/d9399e70-16ec-4a1a-81a4-c0dce6731334) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+🏆 **Construyendo el futuro, lote por lote** 🏆
